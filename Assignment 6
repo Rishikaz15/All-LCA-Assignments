@@ -1,1 +1,43 @@
 #Write a Python program to perform data preprocessing on any .csv/.xls file. 
+import pandas as pd
+
+# Creating a DataFrame
+data = {
+    'Name': ['Amit', 'Riya', 'Sahil', 'Neha', 'Amit'],
+    'Marks': [85, 90, None, 75, 85],
+    'City': ['Pune', 'Mumbai', 'Pune', None, 'Pune']
+}
+
+df = pd.DataFrame(data)
+
+# Display original data
+print("Original Data:")
+print(df)
+
+# Display first 5 records
+print("\nFirst 5 Records:")
+print(df.head())
+
+# Display information
+print("\nData Information:")
+print(df.info())
+
+# Check missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Fill missing values
+df['Marks'] = df['Marks'].fillna(df['Marks'].mean())
+df['City'] = df['City'].fillna('Unknown')
+
+# Remove duplicate records
+df = df.drop_duplicates()
+
+# Select records using loc
+print("\nStudents with Marks greater than 80:")
+print(df.loc[df['Marks'] > 80])
+
+# Display cleaned data
+print("\nCleaned Data:")
+print(df)
+
