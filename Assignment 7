@@ -1,1 +1,40 @@
 #Write a Python program to load a dataset and visualize the data using line, bar, scatter, and heatmap plots with Matplotlib and Seaborn.
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset
+df = sns.load_dataset('iris')
+
+# Display dataset
+print(df.head())
+print(df.info())
+
+# Line plot
+plt.plot(df['sepal_length'][:20])
+plt.title("Line Plot")
+plt.xlabel("Index")
+plt.ylabel("Sepal Length")
+plt.show()
+
+# Bar plot
+df.groupby('species')['sepal_length'].mean().plot(kind='bar')
+plt.title("Bar Plot")
+plt.xlabel("Species")
+plt.ylabel("Average Sepal Length")
+plt.show()
+
+# Scatter plot
+plt.scatter(df['sepal_length'], df['petal_length'])
+plt.title("Scatter Plot")
+plt.xlabel("Sepal Length")
+plt.ylabel("Petal Length")
+plt.show()
+
+# Heatmap
+correlation = df.select_dtypes(include='number').corr()
+sns.heatmap(correlation, annot=True, cmap='coolwarm')
+plt.title("Heatmap")
+plt.show()
+
+
